@@ -16,12 +16,14 @@ export interface Game {
   background_image
 : string;
   parent_platforms: { platform: Platform} [];
-  genres: Genre []
+  genres: Genre [],
+  
 }
 
 const useGames = (gameQuery: GameQuery) => useData<Game>('/games', { params: {
   genres: gameQuery.genre?.id, 
-  parent_platforms: gameQuery.platform?.id}
+  parent_platforms: gameQuery.platform?.id,
+  ordering: gameQuery.sortOrder }
 }, 
   [
     gameQuery
