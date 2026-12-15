@@ -27,7 +27,7 @@ const SortSelector = ({ onSelectSortOrder, sortOrder }: Props) => {
           <Menu.Positioner>
             <Menu.Content>
               {sortOrders.map((order) => (
-                <Menu.Item onClick={() => onSelectSortOrder(order.value)} id={order.value} value={order.value}>
+                <Menu.Item onClick={() => onSelectSortOrder(order.value)} key={order.value} value={order.value}>
                   {order.label}
                 </Menu.Item>
               ))}
