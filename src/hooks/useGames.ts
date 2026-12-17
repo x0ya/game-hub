@@ -17,6 +17,7 @@ export interface Game {
 : string;
   parent_platforms: { platform: Platform} [];
   genres: Genre [],
+  rating_top: number
   
 }
 
