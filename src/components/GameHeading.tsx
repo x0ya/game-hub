@@ -4,8 +4,8 @@ interface Props {
     gameQuery: GameQuery
 }
 const GameHeading = ({gameQuery}: Props) => {
-    const heading = `${gameQuery?.platform || ''} ${gameQuery?.genre || ''} Games`
-  return <Heading>{heading}</Heading>;
+    const heading = `${gameQuery?.platform?.name || ''} ${gameQuery?.genre?.name || ''} Games`
+  return <Heading marginY="30px" fontSize="5xl">{heading}</Heading>;
 };
 
 export default GameHeading;
