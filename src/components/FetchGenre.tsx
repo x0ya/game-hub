@@ -19,7 +19,7 @@ const FetchGenre = ({
     <>
       <Heading marginLeft="20px" fontSize="2xl">Genres</Heading>
       <List.Root listStyle="none">
-        {data.map((genre) => (
+        {data.results.map((genre) => (
           <List.Item key={genre.id} paddingY="5px">
             <HStack>
               <Button
