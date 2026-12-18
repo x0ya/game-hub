@@ -13,7 +13,7 @@ export interface GameQuery {
   genre: Genre | null;
   platform: Platform | null;
   sortOrder: string;
-  searchText?: string
+  searchText?: string;
 }
 function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery);
@@ -30,7 +30,10 @@ function App() {
       }}
     >
       <GridItem area="nav">
-        <NavBar onSearch={(name) => console.log(name)}/>
+        <NavBar
+          selectedSearchText={gameQuery.searchText}
+          onSearch={(searchText) => setGameQuery({ ...gameQuery, searchText})}
+        />
       </GridItem>
       <GridItem area="aside" hideBelow="lg" paddingX={5}>
         <FetchGenre

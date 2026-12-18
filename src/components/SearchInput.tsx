@@ -4,22 +4,21 @@ import { useForm } from "react-hook-form";
 
 interface Props {
   onSearch: (gameName: string) => void;
+  selectedSearchText?: string;
 }
 interface FormValues {
   gameName: string;
 }
-const SearchInput = ({onSearch}: Props) => {
+const SearchInput = ({ onSearch }: Props) => {
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<FormValues>();
-  const onSubmit = handleSubmit((data) => onSearch(data.gameName))
+  const onSubmit = handleSubmit((data) => onSearch(data.gameName));
   return (
     <Box w="full">
-      <form
-        onSubmit={onSubmit}
-      >
+      <form onSubmit={onSubmit}>
         <Group attached w="full">
           <Input
             {...register("gameName")}
