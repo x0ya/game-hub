@@ -1,7 +1,7 @@
 import { Box, Grid, GridItem, HStack } from "@chakra-ui/react";
 import NavBar from "./components/NavBar";
 import GameGrid from "./components/GameGrid";
-import FetchGenre from "./components/FetchGenre";
+import GenreList from "./components/GenreList";
 import { useState } from "react";
 import type { Genre } from "./hooks/useGenres";
 import PlatformSelector from "./components/PlatformSelector";
@@ -32,11 +32,11 @@ function App() {
       <GridItem area="nav">
         <NavBar
           selectedSearchText={gameQuery.searchText}
-          onSearch={(searchText) => setGameQuery({ ...gameQuery, searchText})}
+          onSearch={(searchText) => setGameQuery({ ...gameQuery, searchText })}
         />
       </GridItem>
       <GridItem area="aside" hideBelow="lg" paddingX={5}>
-        <FetchGenre
+        <GenreList
           selectedGenre={gameQuery.genre}
           onSelectedGenre={(genre) => setGameQuery({ ...gameQuery, genre })}
         />

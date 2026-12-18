@@ -1,12 +1,20 @@
 import useGenres, { type Genre } from "@/hooks/useGenres";
-import { Button, Heading, HStack, Image, List, Spinner, Text } from "@chakra-ui/react";
+import {
+  Button,
+  Heading,
+  HStack,
+  Image,
+  List,
+  Spinner,
+  Text,
+} from "@chakra-ui/react";
 
 interface Props {
   onSelectedGenre: (genre: Genre) => void;
   selectedGenre: Genre | null;
 }
 
-const FetchGenre = ({
+const GenreList = ({
   selectedGenre: selectedGenre,
   onSelectedGenre,
 }: Props) => {
@@ -17,7 +25,9 @@ const FetchGenre = ({
 
   return (
     <>
-      <Heading marginLeft="20px" fontSize="2xl">Genres</Heading>
+      <Heading marginLeft="20px" fontSize="2xl">
+        Genres
+      </Heading>
       <List.Root listStyle="none">
         {data.results.map((genre) => (
           <List.Item key={genre.id} paddingY="5px">
@@ -44,7 +54,7 @@ const FetchGenre = ({
   );
 };
 
-export default FetchGenre;
+export default GenreList;
 
 //useGenres
 // import apiClient from "@/services/api-client";
