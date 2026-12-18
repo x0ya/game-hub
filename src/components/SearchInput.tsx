@@ -9,13 +9,19 @@ interface Props {
 interface FormValues {
   gameName: string;
 }
+
+
 const SearchInput = ({ onSearch }: Props) => {
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<FormValues>();
+
   const onSubmit = handleSubmit((data) => onSearch(data.gameName));
+
+  if (errors) return null;
+
   return (
     <Box w="full">
       <form onSubmit={onSubmit}>
