@@ -1,75 +1,94 @@
-# React + TypeScript + Vite
+# Game Hub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A game discovery web app. Browse a catalogue of video games, search by name, filter by genre and platform, sort the results and switch between dark and light themes. Game data comes from the [RAWG Video Games Database API](https://rawg.io/apidocs).
 
-Currently, two official plugins are available:
+**Live demo:** <!-- add your Vercel URL here -->
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<!-- Add a screenshot: ![Game Hub screenshot](./screenshot.png) -->
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Grid of game cards
+- Search games by name
+- Filter by genre
+- Filter by platform
+- Sort the list
+- Dark and light mode
+- Loading placeholders and error messages
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Area | Tools |
+| --- | --- |
+| Framework | React 19, TypeScript |
+| Build tool | Vite |
+| UI | Chakra UI v3, Emotion, React Icons |
+| Data fetching | Axios |
+| Forms | React Hook Form (search box) |
+| Theming | next-themes |
+| Code quality | ESLint, typescript-eslint |
+| Hosting | Vercel |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Prerequisites
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js (a current LTS version) and npm
+- A free RAWG API key from <https://rawg.io/apidocs>
 
+### Installation
+
+```bash
+git clone https://github.com/x0ya/game-hub.git
+cd game-hub
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Configure the API key
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Create a file named `.env.local` in the project root (next to `package.json`) and add your key:
 
 ```
+VITE_RAWG_KEY=your_key_here
+```
+
+Keep this file out of version control. Restart the dev server after changing it, because Vite reads it only at startup.
+
+### Run the app
+
+```bash
+npm run dev
+```
+
+Open the local address that Vite prints in the terminal, usually <http://localhost:5173>.
+
+To try a production build, run `npm run build` and then `npm run preview`.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Type-checks and builds for production |
+| `npm run preview` | Previews the production build locally |
+| `npm run lint` | Runs ESLint |
+
+## Project notes
+
+- The app has no backend or database. All game data is fetched from the RAWG API.
+- There are no user accounts. The only thing saved in the browser is the theme choice.
+
+## Possible improvements
+
+- Game details page
+- Pagination or infinite scrolling
+- Favourites with user accounts
+- Automated tests
+
+## Acknowledgements
+
+Game data provided by [RAWG](https://rawg.io).
+
+## License
+
+<!-- Add a license, for example MIT -->
