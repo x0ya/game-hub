@@ -2,10 +2,6 @@
 
 A game discovery web app. Browse a catalogue of video games, search by name, filter by genre and platform, sort the results and switch between dark and light themes. Game data comes from the [RAWG Video Games Database API](https://rawg.io/apidocs).
 
-**Live demo:** <!-- add your Vercel URL here -->
-
-<!-- Add a screenshot: ![Game Hub screenshot](./screenshot.png) -->
-
 ## Features
 
 - Grid of game cards
@@ -73,22 +69,7 @@ To try a production build, run `npm run build` and then `npm run preview`.
 | `npm run preview` | Previews the production build locally |
 | `npm run lint` | Runs ESLint |
 
-## Project notes
-
-- The app has no backend or database. All game data is fetched from the RAWG API.
-- There are no user accounts. The only thing saved in the browser is the theme choice.
-
 ## Possible improvements
 
 - Game details page
 - Pagination or infinite scrolling
-- Favourites with user accounts
-- Automated tests
-
-## Acknowledgements
-
-Game data provided by [RAWG](https://rawg.io).
-
-## License
-
-<!-- Add a license, for example MIT -->
